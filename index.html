@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVault | Cambridge IGCSE Revision Library</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --navy: #14243a;
+  --navy2: #1d3552;
+  --gold: #e6bd72;
+  --cream: #f7f6f1;
+  --white: #ffffff;
+  --muted: #778294;
+  --border: #e9e8e2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+}
+
+button, input, select { font: inherit; }
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  background: var(--navy);
+  color: var(--gold);
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+}
+
+.nav-links a {
+  color: #596578;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--navy); }
+
+.nav-button {
+  background: var(--navy);
+  color: white !important;
+  padding: 11px 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 85px 8% 95px;
+  position: relative;
+  overflow: visible;
+}
+
+.hero-bg-ring {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-ring:after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(230,189,114,.16);
+  border-radius: 50%;
+  right: -100px;
+  top: -120px;
+  box-shadow: 0 0 0 55px rgba(230,189,114,.035),
+              0 0 0 110px rgba(230,189,114,.025);
+}
+
+.hero-content {
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+h1 span { color: var(--gold); }
+
+.hero p {
+  color: #c5cfdb;
+  line-height: 1.8;
+  font-size: 15px;
+  max-width: 520px;
+}
+
+.search-wrap {
+  position: relative;
+  max-width: 540px;
+  margin-top: 33px;
+}
+
+.search-box {
+  display: flex;
+  background: white;
+  border-radius: 9px;
+  padding: 7px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.18);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 12px;
+  flex: 1;
+  min-width: 0;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.search-box button {
+  border: none;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  border-radius: 6px;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+.search-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  color: var(--navy);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(10,20,35,.22);
+  max-height: 340px;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.search-dropdown.open { display: block; }
+
+.dropdown-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f2f1ec;
+  transition: background .15s;
+}
+
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { background: #f8f6ef; }
+
+.dropdown-item-main strong {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.dropdown-item-main span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dropdown-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #f0eee7;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.dropdown-badge.unit { background: #e8eff8; color: #1d3552; }
+.dropdown-badge.subtopic { background: #fbf1dc; color: #8c651b; }
+
+.dropdown-empty {
+  padding: 18px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero-note {
+  margin-top: 19px;
+  color: #aebaca;
+  font-size: 11px;
+}
+
+.stats {
+  display: flex;
+  gap: 55px;
+  padding: 26px 8%;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat strong { display: block; font-size: 19px; }
+.stat span { color: var(--muted); font-size: 11px; }
+
+.section { padding: 75px 8%; }
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.subject-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.subject-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px rgba(20,36,58,.06);
+}
+
+.subject-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 10px;
+  background: #f0eee7;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.subject-card h3 { font-size: 17px; }
+.subject-card p { color: var(--muted); font-size: 12px; margin-top: 7px; }
+
+.subject-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 23px;
+  font-size: 11px;
+  color: #8b94a2;
+}
+
+.arrow { color: var(--navy); font-size: 18px; }
+.resources { background: white; }
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.resource-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.resource-card .resource-icon { font-size: 25px; margin-bottom: 17px; }
+.resource-card h3 { font-size: 16px; }
+.resource-card p { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 9px; }
+.resource-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.premium-wrap { padding: 65px 8%; background: var(--cream); }
+
+.premium {
+  background: var(--navy);
+  color: white;
+  border-radius: 16px;
+  padding: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.premium h2 { font-family: 'Playfair Display', serif; font-size: 35px; margin-bottom: 13px; }
+.premium p { color: #bdc8d5; font-size: 13px; line-height: 1.8; max-width: 490px; }
+
+.premium-button {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 15px 23px;
+  border-radius: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+footer { background: #101e30; color: white; padding: 45px 8%; }
+.footer-inner { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+footer p { color: #9eacbd; font-size: 12px; margin-top: 12px; line-height: 1.8; }
+footer small {
+  display: block;
+  color: #8493a5;
+  margin-top: 35px;
+  border-top: 1px solid #29384b;
+  padding-top: 22px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.subject-page {
+  display: none;
+  padding: 55px 8% 80px;
+  min-height: 70vh;
+}
+
+.subject-page.active { display: block; }
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.breadcrumbs button {
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.breadcrumbs button:hover { text-decoration: underline; }
+
+.step-indicator {
+  display: inline-block;
+  background: #f0eee7;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.subject-page h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 8px; }
+.step-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+
+.flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.flow-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+
+.flow-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flow-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px rgba(20,36,58,.06);
+}
+
+.flow-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.flow-card h3 { font-size: 17px; }
+.flow-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.flow-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8c651b;
+  background: #fbf1dc;
+  padding: 4px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.flow-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 6px;
+}
+
+.resource-action-icon { font-size: 28px; margin-bottom: 8px; }
+
+/* Exam-Style Generator Panel */
+.generator-panel {
+  margin-top: 28px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(20,36,58,.05);
+}
+
+.generator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.generator-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+}
+
+.generator-header p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.control-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.control-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.control-top label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.control-value {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8c651b;
+  background: #fbf1dc;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.slider-labels span.active-tick {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.generator-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.questions-output {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: #fcfbf8;
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.q-prompt {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.q-scheme {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: #3f4d60;
+  line-height: 1.6;
+}
+
+.q-scheme.open { display: block; }
+
+.notice {
+  margin-top: 32px;
+  background: #f0eee7;
+  padding: 17px 20px;
+  border-radius: 9px;
+  color: #596578;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media(max-width:850px) {
+  .controls-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:750px) {
+  nav { padding: 0 5%; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.nav-button) { display: none; }
+  .hero { padding: 65px 6% 80px; }
+  .stats { padding: 22px 6%; gap: 25px; flex-wrap: wrap; }
+  .section { padding: 55px 6%; }
+  .subject-grid, .resource-grid, .flow-grid, .flow-grid.three-col { grid-template-columns: repeat(2, 1fr); }
+  .premium-wrap { padding: 45px 6%; }
+  .premium { padding: 30px; flex-direction: column; align-items: flex-start; }
+}
+
+@media(max-width:480px) {
+  .subject-grid, .resource-grid, .flow-grid, .flow-grid.three-col { grid-template-columns: 1fr; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .stats { gap: 20px; }
+  .search-box button { padding: 0 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo" onclick="goHome()">
+    <div class="logo-icon">⌂</div>
+    StudyVault
+  </div>
+  <div class="nav-links">
+    <a href="#subjects" onclick="goHome()">Subjects</a>
+    <a href="#resources" onclick="goHome()">Resources</a>
+    <a href="#premium" onclick="goHome()">Membership</a>
+    <a href="#premium" onclick="goHome()" class="nav-button">Get Started</a>
+  </div>
+</nav>
+
+<main id="home-content">
+
+<section class="hero">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-content">
+    <div class="eyebrow">CAMBRIDGE IGCSE</div>
+    <h1>Your exams.<br>Your resources.<br><span>One library.</span></h1>
+    <p>
+      Discover a more organised way to prepare for your
+      Cambridge IGCSE examinations. Search any subject, unit,
+      or subtopic and jump straight to notes, exam-style questions, and past papers.
+    </p>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <input id="searchInput" type="text" autocomplete="off"
+          placeholder="Search subjects, units, or subtopics...">
+        <button onclick="handleSearchButton()">Search</button>
+      </div>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <div class="hero-note">
+      A centralised revision library exclusively for Cambridge IGCSE students.
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>5</strong><span>IGCSE subjects</span></div>
+  <div class="stat"><strong>IGCSE</strong><span>Cambridge curriculum</span></div>
+  <div class="stat"><strong>24/7</strong><span>Online access</span></div>
+</section>
+
+<section class="section" id="subjects">
+  <div class="section-heading">
+    <div>
+      <h2>Explore IGCSE subjects</h2>
+      <p>Pick a subject to choose your syllabus year, unit, subtopic, and resource type.</p>
+    </div>
+  </div>
+
+  <div class="subject-grid" id="subjectGrid">
+    <div class="subject-card" onclick="openSubject('0580')">
+      <div class="subject-icon">∑</div>
+      <h3>Mathematics</h3>
+      <p>Cambridge IGCSE Mathematics (Papers 1–4)</p>
+      <div class="subject-footer"><span>0580</span><span class="arrow">→</span></div>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('0606')">
+      <div class="subject-icon">π</div>
+      <h3>Additional Mathematics</h3>
+      <p>Cambridge IGCSE Additional Mathematics (Papers 1–2)</p>
+      <div class="subject-footer"><span>0606</span><span class="arrow">→</span></div>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('0625')">
+      <div class="subject-icon">⚛</div>
+      <h3>Physics</h3>
+      <p>Cambridge IGCSE Physics (Papers 1–6)</p>
+      <div class="subject-footer"><span>0625</span><span class="arrow">→</span></div>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('0620')">
+      <div class="subject-icon">⚗</div>
+      <h3>Chemistry</h3>
+      <p>Cambridge IGCSE Chemistry (Papers 1–6)</p>
+      <div class="subject-footer"><span>0620</span><span class="arrow">→</span></div>
+    </div>
+
+    <div class="subject-card" onclick="openSubject('0610')">
+      <div class="subject-icon">⌬</div>
+      <h3>Biology</h3>
+      <p>Cambridge IGCSE Biology (Papers 1–6)</p>
+      <div class="subject-footer"><span>0610</span><span class="arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section resources" id="resources">
+  <div class="section-heading">
+    <div>
+      <h2>Your revision library</h2>
+      <p>Choose a subject, drill down to the exact subtopic, and pick how you want to revise.</p>
+    </div>
+  </div>
+
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="resource-icon">📚</div>
+      <h3>Revision Notes</h3>
+      <p>Concise, syllabus-matched revision notes organised by unit and subtopic.</p>
+      <a href="#subjects">EXPLORE SUBJECTS →</a>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-icon">⚡</div>
+      <h3>Exam-Style Questions</h3>
+      <p>Customisable practice sets with sliders for difficulty, question count, and paper.</p>
+      <a href="#subjects">EXPLORE TOPICS →</a>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-icon">📄</div>
+      <h3>Past Papers</h3>
+      <p>Full Cambridge IGCSE past papers and official mark schemes by syllabus year.</p>
+      <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse/" target="_blank">CAMBRIDGE WEBSITE →</a>
+    </div>
+  </div>
+</section>
+
+<section class="premium-wrap" id="premium">
+  <div class="premium">
+    <div>
+      <div class="eyebrow">STUDYVAULT MEMBERSHIP</div>
+      <h2>Your IGCSE revision, organised.</h2>
+      <p>
+        Get access to our growing collection of authorised
+        IGCSE revision resources through a simple membership.
+        Explore the free library while we prepare our premium collection.
+      </p>
+    </div>
+    <button class="premium-button" onclick="showMessage()">Explore Membership →</button>
+  </div>
+</section>
+
+</main>
+
+<section class="subject-page" id="subjectPage">
+  <div class="breadcrumbs" id="breadcrumbs"></div>
+  <div class="step-indicator" id="stepIndicator">Step 1 of 4</div>
+  <h2 id="flowTitle">Title</h2>
+  <p class="step-subtitle" id="flowSubtitle"></p>
+
+  <div class="flow-grid" id="flowGrid"></div>
+  <div id="generatorMount"></div>
+
+  <div class="notice" id="flowNotice">
+    <strong>Note on exam-style questions:</strong>
+    Practice sets generated here are exam-style drills for revision and should be cross-checked against official Cambridge IGCSE specifications and mark schemes.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" onclick="goHome()">
+        <div class="logo-icon">⌂</div>
+        StudyVault
+      </div>
+      <p>One organised library for Cambridge IGCSE students.</p>
+    </div>
+    <div>
+      <strong style="font-size:13px">Explore</strong>
+      <p><a href="#subjects" onclick="goHome()" style="color:#9eacbd;text-decoration:none">Subjects</a></p>
+      <p><a href="#resources" onclick="goHome()" style="color:#9eacbd;text-decoration:none">Resources</a></p>
+      <p><a href="#premium" onclick="goHome()" style="color:#9eacbd;text-decoration:none">Membership</a></p>
+    </div>
+  </div>
+
+  <small>
+    StudyVault is an independent educational project and is not
+    affiliated with, endorsed by, or officially connected to
+    Cambridge International Education. Cambridge and its examination
+    materials remain subject to their respective intellectual
+    property rights.
+  </small>
+</footer>
+
+<script>
+const syllabusData = {
+  "0580": {
+    name: "Mathematics",
+    papers: [1, 2, 3, 4],
+    years: ["2027 Syllabus", "2028–2029 Syllabus"],
+    units: {
+      "Number": ["Integers, Fractions & Decimals", "Percentages & Ratio", "Standard Form & Bounds", "Surds & Indices"],
+      "Algebra & Graphs": ["Algebraic Manipulation", "Linear & Quadratic Equations", "Inequalities", "Sequences", "Functions & Graphs"],
+      "Coordinate Geometry": ["Gradient & Straight-Line Graphs", "Parallel & Perpendicular Lines", "Distance & Midpoint"],
+      "Geometry & Mensuration": ["Angle Properties & Polygons", "Circle Theorems", "Area, Perimeter & Volume", "Similarity & Congruence"],
+      "Trigonometry": ["SOHCAHTOA & Pythagoras", "Sine & Cosine Rules", "3D Trigonometry & Bearings"],
+      "Probability & Statistics": ["Probability & Tree Diagrams", "Histograms & Cumulative Frequency", "Averages & Spread"]
+    }
+  },
+  "0606": {
+    name: "Additional Mathematics",
+    papers: [1, 2],
+    years: ["2027 Syllabus", "2028–2029 Syllabus"],
+    units: {
+      "Functions & Quadratics": ["Domain, Range & Inverse Functions", "Composite Functions", "Discriminant & Quadratic Inequalities"],
+      "Algebra & Logarithms": ["Indices & Surds", "Factors of Polynomials", "Simultaneous Equations", "Logarithmic & Exponential Functions"],
+      "Coordinate Geometry & Circular Measure": ["Straight-Line Graphs", "Radians, Arc Length & Sector Area"],
+      "Trigonometry": ["Trigonometric Ratios & Graphs", "Identities & Solving Equations"],
+      "Permutations & Combinations": ["Factorial Notation", "Permutations", "Combinations"],
+      "Calculus": ["Differentiation Rules", "Tangents, Normals & Stationary Points", "Integration & Area Under a Curve", "Kinematics"]
+    }
+  },
+  "0625": {
+    name: "Physics",
+    papers: [1, 2, 3, 4, 5, 6],
+    years: ["2027–2028 Syllabus", "2029 Syllabus"],
+    units: {
+      "Motion, Forces & Energy": ["Physical Quantities & Measurement", "Speed, Velocity & Acceleration", "Mass, Weight & Density", "Forces & Momentum", "Work, Energy & Power"],
+      "Thermal Physics": ["Kinetic Particle Model", "Thermal Properties & Temperature", "Transfer of Thermal Energy"],
+      "Waves": ["General Wave Properties", "Light: Reflection & Refraction", "Lenses & Dispersion", "Electromagnetic Spectrum", "Sound"],
+      "Electricity & Magnetism": ["Simple Phenomena of Magnetism", "Electrical Quantities & Circuits", "Electrical Safety", "Electromagnetic Induction"],
+      "Nuclear Physics": ["The Nuclear Model of the Atom", "Radioactivity & Half-life", "Fission & Fusion"],
+      "Space Physics": ["Earth & the Solar System", "Stars & the Universe"]
+    }
+  },
+  "0620": {
+    name: "Chemistry",
+    papers: [1, 2, 3, 4, 5, 6],
+    years: ["2027–2028 Syllabus", "2029 Syllabus"],
+    units: {
+      "States of Matter & Atoms": ["Solids, Liquids & Gases", "Diffusion", "Atomic Structure & Isotopes", "Bonding & Structure"],
+      "Stoichiometry": ["Formulae & Equations", "The Mole Concept", "Empirical & Molecular Formulae"],
+      "Electrochemistry & Energetics": ["Electrolysis", "Hydrogen-Oxygen Fuel Cells", "Exothermic & Endothermic Reactions"],
+      "Chemical Reactions": ["Rates of Reaction", "Reversible Reactions & Equilibrium", "Redox Reactions"],
+      "Acids, Bases, Salts & Metals": ["Properties of Acids & Bases", "Preparation of Salts", "The Periodic Table", "Reactivity Series & Extraction"],
+      "Organic Chemistry": ["Alkanes & Alkenes", "Alcohols & Carboxylic Acids", "Polymers"]
+    }
+  },
+  "0610": {
+    name: "Biology",
+    papers: [1, 2, 3, 4, 5, 6],
+    years: ["2027–2028 Syllabus", "2029 Syllabus"],
+    units: {
+      "Cells & Biological Molecules": ["Characteristics & Classification", "Cell Structure & Organisation", "Diffusion, Osmosis & Active Transport", "Enzymes"],
+      "Nutrition & Transport": ["Plant Nutrition & Photosynthesis", "Human Nutrition & Digestion", "Transport in Plants", "Transport in Animals & Heart"],
+      "Gas Exchange, Respiration & Excretion": ["Gas Exchange in Humans", "Aerobic & Anaerobic Respiration", "Excretion & Kidneys"],
+      "Coordination & Response": ["Nervous System & Sense Organs", "Hormones & Homeostasis", "Drugs"],
+      "Reproduction & Inheritance": ["Sexual & Asexual Reproduction", "DNA, Mitosis & Meiosis", "Monohybrid Inheritance & Variation"],
+      "Ecology & Human Influences": ["Energy Flow & Food Webs", "Nutrient Cycles", "Conservation & Pollution"]
+    }
+  }
+};
+
+const COUNT_STEPS = [5, 10, 20, 25, 50];
+const DIFFICULTY_LABELS = ["Easy", "Medium", "Hard"];
+
+const state = {
+  code: null,
+  year: null,
+  unit: null,
+  subtopic: null,
+  difficultyIdx: 1, // 0=Easy, 1=Medium, 2=Hard
+  countIdx: 0,      // index into COUNT_STEPS
+  paperIdx: 0       // index into subject.papers
+};
+
+function goHome() {
+  document.getElementById('subjectPage').classList.remove('active');
+  document.getElementById('home-content').style.display = 'block';
+  document.getElementById('generatorMount').innerHTML = '';
+  closeDropdown();
+  window.scrollTo(0, 0);
+}
+
+function showSubjectPage() {
+  document.getElementById('home-content').style.display = 'none';
+  document.getElementById('subjectPage').classList.add('active');
+  closeDropdown();
+  window.scrollTo(0, 0);
+}
+
+function escapeJs(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+function renderBreadcrumbs() {
+  const bc = document.getElementById('breadcrumbs');
+  const parts = [`<button onclick="goHome()">Subjects</button>`];
+
+  if (state.code) {
+    parts.push(`<span>/</span><button onclick="selectSubject('${state.code}')">${syllabusData[state.code].name} (${state.code})</button>`);
+  }
+  if (state.year) {
+    parts.push(`<span>/</span><button onclick="selectYear('${escapeJs(state.year)}')">${state.year}</button>`);
+  }
+  if (state.unit) {
+    parts.push(`<span>/</span><button onclick="selectUnit('${escapeJs(state.unit)}')">${state.unit}</button>`);
+  }
+  if (state.subtopic) {
+    parts.push(`<span>/</span><span style="color:var(--navy);font-weight:700">${state.subtopic}</span>`);
+  }
+
+  bc.innerHTML = parts.join('');
+}
+
+function openSubject(code) { selectSubject(code); }
+
+function selectSubject(code) {
+  state.code = code;
+  state.year = null;
+  state.unit = null;
+  state.subtopic = null;
+  state.paperIdx = 0;
+  document.getElementById('generatorMount').innerHTML = '';
+
+  const subject = syllabusData[code];
+  showSubjectPage();
+  renderBreadcrumbs();
+
+  document.getElementById('stepIndicator').textContent = 'Step 1 of 4 • Syllabus Year';
+  document.getElementById('flowTitle').textContent = `${subject.name} (${code})`;
+  document.getElementById('flowSubtitle').textContent = 'Select the Cambridge IGCSE syllabus year you are studying.';
+
+  const grid = document.getElementById('flowGrid');
+  grid.className = 'flow-grid';
+  grid.innerHTML = subject.years.map(year => `
+    <div class="flow-card" onclick="selectYear('${escapeJs(year)}')">
+      <div class="flow-card-top">
+        <h3>${year}</h3>
+        <span class="flow-tag">IGCSE ${code}</span>
+      </div>
+      <p>View all units and subtopics mapped to the ${year} specification.</p>
+      <div class="flow-footer"><span>Choose syllabus</span><span>→</span></div>
+    </div>
+  `).join('');
+}
+
+function selectYear(year) {
+  state.year = year;
+  state.unit = null;
+  state.subtopic = null;
+  document.getElementById('generatorMount').innerHTML = '';
+
+  const subject = syllabusData[state.code];
+  showSubjectPage();
+  renderBreadcrumbs();
+
+  document.getElementById('stepIndicator').textContent = 'Step 2 of 4 • Unit';
+  document.getElementById('flowTitle').textContent = `${subject.name} — ${year}`;
+  document.getElementById('flowSubtitle').textContent = 'Choose the unit you want to revise.';
+
+  const grid = document.getElementById('flowGrid');
+  grid.className = 'flow-grid';
+  grid.innerHTML = Object.entries(subject.units).map(([unitName, subtopics]) => `
+    <div class="flow-card" onclick="selectUnit('${escapeJs(unitName)}')">
+      <div class="flow-card-top">
+        <h3>${unitName}</h3>
+        <span class="flow-tag">${subtopics.length} subtopics</span>
+      </div>
+      <p>Explore subtopics inside ${unitName}.</p>
+      <div class="flow-footer"><span>Open unit</span><span>→</span></div>
+    </div>
+  `).join('');
+}
+
+function selectUnit(unitName) {
+  state.unit = unitName;
+  state.subtopic = null;
+  document.getElementById('generatorMount').innerHTML = '';
+
+  const subject = syllabusData[state.code];
+  const subtopics = subject.units[unitName] || [];
+  showSubjectPage();
+  renderBreadcrumbs();
+
+  document.getElementById('stepIndicator').textContent = 'Step 3 of 4 • Subtopic';
+  document.getElementById('flowTitle').textContent = unitName;
+  document.getElementById('flowSubtitle').textContent = 'Select a subtopic to choose your revision resource.';
+
+  const grid = document.getElementById('flowGrid');
+  grid.className = 'flow-grid';
+  grid.innerHTML = subtopics.map(sub => `
+    <div class="flow-card" onclick="selectSubtopic('${escapeJs(sub)}')">
+      <div class="flow-card-top">
+        <h3>${sub}</h3>
+        <span class="flow-tag">${subject.name}</span>
+      </div>
+      <p>Choose Revision Notes, Exam-Style Questions, or Past Papers.</p>
+      <div class="flow-footer"><span>Select subtopic</span><span>→</span></div>
+    </div>
+  `).join('');
+}
+
+function selectSubtopic(subtopicName) {
+  state.subtopic = subtopicName;
+  document.getElementById('generatorMount').innerHTML = '';
+
+  const subject = syllabusData[state.code];
+  showSubjectPage();
+  renderBreadcrumbs();
+
+  document.getElementById('stepIndicator').textContent = 'Step 4 of 4 • Choose Resource';
+  document.getElementById('flowTitle').textContent = subtopicName;
+  document.getElementById('flowSubtitle').textContent = `${subject.name} (${state.code}) • ${state.year} • ${state.unit}`;
+
+  const resources = [
+    {
+      icon: '📚',
+      title: 'Revision Notes',
+      desc: 'Clean, concise syllabus notes covering key definitions, formulas, and diagrams for this subtopic.',
+      cta: 'Open Revision Notes',
+      action: `openNotes()`
+    },
+    {
+      icon: '⚡',
+      title: 'Exam-Style Questions',
+      desc: 'Configure sliders for difficulty, number of questions (5–50), and paper number to generate practice.',
+      cta: 'Configure Generator',
+      action: `openGenerator()`
+    },
+    {
+      icon: '📄',
+      title: 'Past Papers',
+      desc: 'Full Cambridge IGCSE past paper sets and official mark schemes for this syllabus year.',
+      cta: 'Open Past Papers',
+      action: `openPastPapers()`
+    }
+  ];
+
+  const grid = document.getElementById('flowGrid');
+  grid.className = 'flow-grid three-col';
+  grid.innerHTML = resources.map(res => `
+    <div class="flow-card" onclick="${res.action}">
+      <div>
+        <div class="resource-action-icon">${res.icon}</div>
+        <h3>${res.title}</h3>
+        <p style="margin-top:8px">${res.desc}</p>
+      </div>
+      <div class="flow-footer"><span>${res.cta}</span><span>→</span></div>
+    </div>
+  `).join('');
+}
+
+function openNotes() {
+  const subject = syllabusData[state.code];
+  alert(`Revision Notes\n${subject.name} (${state.code}) • ${state.year}\n${state.subtopic}\n\nConnect your notes PDF/page URL here.`);
+}
+
+function openPastPapers() {
+  const subject = syllabusData[state.code];
+  alert(`Past Papers\n${subject.name} (${state.code}) • ${state.year}\n${state.subtopic}\n\nConnect your past paper archive URL here.`);
+}
+
+function openGenerator() {
+  const subject = syllabusData[state.code];
+  const papers = subject.papers;
+  if (state.paperIdx >= papers.length) state.paperIdx = 0;
+
+  const paperTicks = papers.map((p, i) =>
+    `<span class="${i === state.paperIdx ? 'active-tick' : ''}">P${p}</span>`
+  ).join('');
+
+  const countTicks = COUNT_STEPS.map((c, i) =>
+    `<span class="${i === state.countIdx ? 'active-tick' : ''}">${c}</span>`
+  ).join('');
+
+  const diffTicks = DIFFICULTY_LABELS.map((d, i) =>
+    `<span class="${i === state.difficultyIdx ? 'active-tick' : ''}">${d}</span>`
+  ).join('');
+
+  document.getElementById('generatorMount').innerHTML = `
+    <div class="generator-panel">
+      <div class="generator-header">
+        <div>
+          <h3>Exam-Style Question Generator</h3>
+          <p>${subject.name} (${state.code}) • ${state.year} • ${state.subtopic}</p>
+        </div>
+        <span class="flow-tag" id="genSummaryTag">
+          Paper ${papers[state.paperIdx]} • ${DIFFICULTY_LABELS[state.difficultyIdx]} • ${COUNT_STEPS[state.countIdx]} Qs
+        </span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <div class="control-top">
+            <label for="diffSlider">Difficulty</label>
+            <span class="control-value" id="diffValue">${DIFFICULTY_LABELS[state.difficultyIdx]}</span>
+          </div>
+          <input id="diffSlider" class="slider" type="range" min="0" max="2" step="1" value="${state.difficultyIdx}">
+          <div class="slider-labels" id="diffTicks">${diffTicks}</div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <label for="countSlider">Questions</label>
+            <span class="control-value" id="countValue">${COUNT_STEPS[state.countIdx]} Qs</span>
+          </div>
+          <input id="countSlider" class="slider" type="range" min="0" max="${COUNT_STEPS.length - 1}" step="1" value="${state.countIdx}">
+          <div class="slider-labels" id="countTicks">${countTicks}</div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-top">
+            <label for="paperSlider">Paper</label>
+            <span class="control-value" id="paperValue">Paper ${papers[state.paperIdx]}</span>
+          </div>
+          <input id="paperSlider" class="slider" type="range" min="0" max="${papers.length - 1}" step="1" value="${state.paperIdx}">
+          <div class="slider-labels" id="paperTicks">${paperTicks}</div>
+        </div>
+      </div>
+
+      <div class="generator-actions">
+        <button class="btn-gold" onclick="generateExamQuestions()">Generate Questions</button>
+        <button class="btn-ghost" onclick="toggleAllSchemes()">Toggle All Mark Schemes</button>
+      </div>
+
+      <div class="questions-output" id="questionsOutput"></div>
+    </div>
+  `;
+
+  const syncSliders = () => {
+    state.difficultyIdx = Number(document.getElementById('diffSlider').value);
+    state.countIdx = Number(document.getElementById('countSlider').value);
+    state.paperIdx = Number(document.getElementById('paperSlider').value);
+
+    const diff = DIFFICULTY_LABELS[state.difficultyIdx];
+    const count = COUNT_STEPS[state.countIdx];
+    const paper = papers[state.paperIdx];
+
+    document.getElementById('diffValue').textContent = diff;
+    document.getElementById('countValue').textContent = `${count} Qs`;
+    document.getElementById('paperValue').textContent = `Paper ${paper}`;
+    document.getElementById('genSummaryTag').textContent = `Paper ${paper} • ${diff} • ${count} Qs`;
+
+    document.querySelectorAll('#diffTicks span').forEach((el, i) =>
+      el.classList.toggle('active-tick', i === state.difficultyIdx));
+    document.querySelectorAll('#countTicks span').forEach((el, i) =>
+      el.classList.toggle('active-tick', i === state.countIdx));
+    document.querySelectorAll('#paperTicks span').forEach((el, i) =>
+      el.classList.toggle('active-tick', i === state.paperIdx));
+  };
+
+  ['diffSlider', 'countSlider', 'paperSlider'].forEach(id => {
+    document.getElementById(id).addEventListener('input', syncSliders);
+  });
+
+  generateExamQuestions();
+}
+
+function buildQuestionPrompt(subject, paper, difficulty, index) {
+  const isScience = ["0625", "0620", "0610"].includes(state.code);
+  const isPractical = isScience && (paper === 5 || paper === 6);
+  const isMcq = isScience && (paper === 1 || paper === 2);
+
+  if (isMcq) {
+    return {
+      marks: 1,
+      text: `Which statement best describes a key principle of ${state.subtopic} in ${subject.name} (${difficulty.toLowerCase()} level)?`,
+      scheme: `Award 1 mark for the option matching the ${state.year} syllabus definition for ${state.subtopic}.`
+    };
+  }
+
+  if (isPractical) {
+    return {
+      marks: difficulty === "Easy" ? 3 : difficulty === "Medium" ? 5 : 6,
+      text: `Design a controlled investigation to test a variable in ${state.subtopic}. State one safety precaution and how you would improve reliability.`,
+      scheme: `1 mark: independent & dependent variables stated; 1 mark: control variable; 1 mark: relevant safety precaution; remaining marks: repeat readings / anomaly check.`
+    };
+  }
+
+  const commandWord = difficulty === "Easy" ? "State" : difficulty === "Medium" ? "Explain" : "Evaluate";
+  const marks = difficulty === "Easy" ? 2 : difficulty === "Medium" ? 4 : 6;
+  return {
+    marks,
+    text: `${commandWord} how ${state.subtopic} applies within ${state.unit}, showing clear working and units where applicable.`,
+    scheme: `Award up to ${marks} marks for accurate syllabus terminology, valid method/substitution, and final answer with correct units.`
+  };
+}
+
+function generateExamQuestions() {
+  const subject = syllabusData[state.code];
+  const difficulty = DIFFICULTY_LABELS[state.difficultyIdx];
+  const count = COUNT_STEPS[state.countIdx];
+  const paper = subject.papers[state.paperIdx];
+  const out = document.getElementById('questionsOutput');
+
+  const cards = [];
+  for (let i = 1; i <= count; i++) {
+    const q = buildQuestionPrompt(subject, paper, difficulty, i);
+    cards.push(`
+      <div class="q-card">
+        <div class="q-meta">
+          <span>Q${i} • Paper ${paper} • ${difficulty}</span>
+          <span>[${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}]</span>
+        </div>
+        <div class="q-prompt">${q.text}</div>
+        <button class="btn-ghost" style="margin-top:10px;padding:6px 12px;font-size:11px" onclick="toggleScheme(${i})">
+          Show Mark Scheme
+        </button>
+        <div class="q-scheme" id="scheme-${i}">${q.scheme}</div>
+      </div>
+    `);
+  }
+
+  out.innerHTML = cards.join('');
+}
+
+function toggleScheme(i) {
+  document.getElementById(`scheme-${i}`)?.classList.toggle('open');
+}
+
+function toggleAllSchemes() {
+  const schemes = [...document.querySelectorAll('.q-scheme')];
+  const anyClosed = schemes.some(el => !el.classList.contains('open'));
+  schemes.forEach(el => el.classList.toggle('open', anyClosed));
+}
+
+// Search dropdown index
+const searchIndex = [];
+Object.entries(syllabusData).forEach(([code, data]) => {
+  searchIndex.push({
+    type: 'Subject',
+    title: `${data.name} (${code})`,
+    subtitle: `IGCSE Subject • Papers ${data.papers.join(', ')}`,
+    keywords: `${data.name} ${code}`.toLowerCase(),
+    action: () => selectSubject(code)
+  });
+
+  Object.entries(data.units).forEach(([unitName, subtopics]) => {
+    searchIndex.push({
+      type: 'Unit',
+      title: unitName,
+      subtitle: `${data.name} (${code}) • ${data.years[0]}`,
+      keywords: `${unitName} ${data.name} ${code}`.toLowerCase(),
+      action: () => {
+        state.code = code;
+        state.year = data.years[0];
+        selectUnit(unitName);
+      }
+    });
+
+    subtopics.forEach(sub => {
+      searchIndex.push({
+        type: 'Subtopic',
+        title: sub,
+        subtitle: `${data.name} (${code}) → ${unitName}`,
+        keywords: `${sub} ${unitName} ${data.name} ${code}`.toLowerCase(),
+        action: () => {
+          state.code = code;
+          state.year = data.years[0];
+          state.unit = unitName;
+          selectSubtopic(sub);
+        }
+      });
+    });
+  });
+});
+
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('searchDropdown');
+
+function closeDropdown() { searchDropdown.classList.remove('open'); }
+
+function renderDropdown(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) { closeDropdown(); return; }
+
+  const matches = searchIndex.filter(item => item.keywords.includes(q)).slice(0, 8);
+  if (matches.length === 0) {
+    searchDropdown.innerHTML = `<div class="dropdown-empty">No subjects, units, or subtopics match "${query}".</div>`;
+  } else {
+    searchDropdown.innerHTML = matches.map((item, idx) => {
+      const badgeClass = item.type === 'Unit' ? 'unit' : item.type === 'Subtopic' ? 'subtopic' : '';
+      return `
+        <div class="dropdown-item" data-idx="${idx}">
+          <div class="dropdown-item-main">
+            <strong>${item.title}</strong>
+            <span>${item.subtitle}</span>
+          </div>
+          <span class="dropdown-badge ${badgeClass}">${item.type}</span>
+        </div>
+      `;
+    }).join('');
+
+    searchDropdown.querySelectorAll('.dropdown-item').forEach((el, idx) => {
+      el.addEventListener('click', () => matches[idx].action());
+    });
+  }
+  searchDropdown.classList.add('open');
+}
+
+searchInput.addEventListener('input', e => renderDropdown(e.target.value));
+searchInput.addEventListener('focus', e => { if (e.target.value.trim()) renderDropdown(e.target.value); });
+searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSearchButton(); });
+
+function handleSearchButton() {
+  const q = searchInput.value.trim();
+  if (!q) { document.getElementById('subjects').scrollIntoView({ behavior: 'smooth' }); return; }
+  renderDropdown(q);
+}
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('searchWrap').contains(e.target)) closeDropdown();
+});
+
+function showMessage() {
+  alert('Premium membership is coming soon! We are currently building the authorised IGCSE resource library.');
+}
+</script>
+
+</body>
+</html>
